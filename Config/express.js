@@ -11,6 +11,7 @@ const dataresourceRouter = require("../Routes/dataresource.routes");
 const datasetRouter = require("../Routes/dataset.routes");
 const documentRouter = require("../Routes/document.routes");
 const applicationRouter = require("../Routes/application.routes");
+const globalSearchRouter = require("../Routes/globalsearch.routes");
 
 module.exports = function(app) {
   app.use(helmet());
@@ -46,6 +47,7 @@ module.exports = function(app) {
 	});
 
   //Routers
+  app.use("/service/globalsearch", globalSearchRouter);
   app.use("/service/dataresources", dataresourceRouter);
   app.use("/service/datasets", datasetRouter);
   app.use("/service/documents", documentRouter);
