@@ -1,4 +1,4 @@
-FROM node:24.19.0-alpine3.23 AS dependencies
+FROM node:24.22.1-alpine3.23 AS dependencies
 
 WORKDIR /usr/src/app
 
@@ -6,7 +6,7 @@ COPY package*.json ./
 
 RUN npm ci --omit=dev
 
-FROM node:24.19.0-alpine3.23 AS runtime
+FROM node:24.22.1-alpine3.23 AS runtime
 
 ENV PORT=8080
 ENV NODE_ENV=production
